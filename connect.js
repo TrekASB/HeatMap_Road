@@ -35,7 +35,7 @@ async function prepare(){
  finally{lock(false)}
 }
 function launch(){
- if(!prepared)return;const {blob,name}=prepared,id=crypto.randomUUID(),origin=location.origin,url='./analysis.html?v=0.1.3&transfer='+encodeURIComponent(id);
+ if(!prepared)return;const {blob,name}=prepared,id=crypto.randomUUID(),origin=location.origin,url='./analysis.html?v=0.1.4&transfer='+encodeURIComponent(id);
  let target=window.open(url,'_blank'),frame=null,attempts=0,timer,done=false;
  const mount=()=>{frame=document.createElement('iframe');frame.src=url;frame.title='HeatMap Road analyse';frame.style.cssText='width:100%;height:85vh;border:0;background:white';$('embedded').replaceChildren(frame);target=frame.contentWindow;attempts=0;};
  if(!target)mount();
